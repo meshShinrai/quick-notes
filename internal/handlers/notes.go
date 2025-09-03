@@ -39,6 +39,24 @@ func (h *NoteHandler) GetAllNotes(c *gin.Context) {
 	c.JSON(http.StatusOK, notes)
 }
 
+func (h *NoteHandler) GetNote(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid note ID"})
+		return
+	}
+
+	const query = `SELECT id, content, created_at, updated_at FROM notes WHERE id = ? LIMIT 1`
+	row := h.db.QueryRow(query, id)
+	var note models.Note
+	if err := row.Scan(&note.ID, &note.Content, &note.CreatedAt, &note.UpdatedAt); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "database error"})
+		return
+	}
+
+	c.JSON(http.StatusOK, note)
+}
+
 func (h *NoteHandler) CreateNote(c *gin.Context) {
 	var input struct {
 		Content string `json:"content" binding:"required,min=1,max=500"`
