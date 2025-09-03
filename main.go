@@ -59,10 +59,17 @@ func main() {
 	api := router.Group("/api")
 	{
 		noteHandler := handlers.NewNoteHandler(database)
+		userHandler := handlers.NewUserHandler(database)
 		api.GET("/notes", noteHandler.GetAllNotes)
+		api.GET("/notes/:id", noteHandler.GetNote)
 		api.POST("/notes", noteHandler.CreateNote)
 		api.PUT("/notes/:id", noteHandler.UpdateNote)
 		api.DELETE("/notes/:id", noteHandler.DeleteNote)
+		api.PUT("/user/:id", userHandler.CreateUser)
+		api.PUT("/user/:id", userHandler.UpdateUser)
+		api.GET("/users", userHandler.GetAllUsers)
+		api.GET("/users/:id", userHandler.GetUser)
+		api.DELETE("/users/:id", userHandler.DeleteUser)
 	}
 
 	// Start server

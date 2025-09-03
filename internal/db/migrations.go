@@ -15,6 +15,15 @@ func Migrate(db *sql.DB) error {
 				ON UPDATE CURRENT_TIMESTAMP
 		)`,
 		`CREATE INDEX IF NOT EXISTS idx_notes_created_at ON notes(created_at)`,
+		`CREATE TABLE IF NOT EXISTS users(
+			id INT AUTO+INCREMENT PRIMARY KEY,
+			name TEXT NOT NULL,
+			email TEXT NOT NULL,
+			created_at TIMESTAMP DEFAULT CURREN_TIMESTAMP,
+			updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+				ON UPDATED CURRENT_TIMESTAMP
+		)
+		`,
 	}
 
 	for _, query := range queries {

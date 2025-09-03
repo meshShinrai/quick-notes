@@ -12,6 +12,14 @@ type Note struct {
 	UpdatedAt time.Time `json:"updated_at"`
 }
 
+type User struct {
+	ID int `json:"id"`
+	Name string `json:"name"`
+	Email string `json:"email"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
 func (n *Note) MarshalJSON() ([]byte, error) {
 	type Alias Note
 	return json.Marshal(&struct {
@@ -24,3 +32,17 @@ func (n *Note) MarshalJSON() ([]byte, error) {
 		UpdatedAt: n.UpdatedAt.Format(time.RFC3339),
 	})
 }
+
+func (u *User) MarshalJSON() ([]byte, error) {
+    type Alias User
+    return json.Marshal(&struct {
+        *Alias
+		CreatedAt string `json:"created_at"`
+		UpdatedAt string `json:"updated_at"`
+    }{
+        Alias: (*Alias)(u),
+		CreatedAt: u.CreatedAt.Format(time.RFC3339),
+		UpdatedAt: u.UpdatedAt.Format(time.RFC3339),
+    })
+}
+
